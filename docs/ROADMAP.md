@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Project skeleton, licence, README, roadmap
-- [ ] SQLite schema: competitions, events, athletes, entries, series, shots, with CHECK constraints
+- [x] Project skeleton, licence, README, roadmap
+- [x] SQLite schema: competitions, events, athletes, entries, series, shots, with CHECK constraints
 - [ ] Scoring module: decimal and integer shot values, series and qualification totals, series-sum validation
 - [ ] Qualification ranking with tie-breaks in Python (total, inner tens, last series backwards)
 - [ ] Ranking SQL view that matches the Python ranking
