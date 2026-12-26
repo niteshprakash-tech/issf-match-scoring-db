@@ -7,6 +7,6 @@
 - [x] Ranking SQL view that matches the Python ranking
 - [x] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
 - [x] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
-- [ ] CLI: init, load, ranking, final
+- [x] CLI: init, load, ranking, final
 - [ ] GitHub Actions CI
 - [ ] README with quick start, sample output, layout and "Why I built it"
