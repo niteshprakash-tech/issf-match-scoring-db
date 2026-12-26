@@ -1,0 +1,6 @@
+competition_id,competition,venue,date,s1,s2,s3,s4,s5,s6,total,inner_tens,finals_cut,winner_score
+MC19-D1,Meyton Cup 2019 day 1,"Innsbruck, AUT",2019-01-21,97.9,97.3,100.9,95.1,98.6,98.0,587.8,21,625.5,630.4
+MC19-D2,Meyton Cup 2019 day 2,"Innsbruck, AUT",2019-01-22,91.4,93.3,98.2,93.8,96.1,93.7,566.5,16,625.4,630.1
+IS19-D1,InterShoot 2019 day 1,The Netherlands,2019-01-31,98.3,98.9,98.4,93.8,96.8,97.2,583.4,,620.7,627.7
+IS19-D2,InterShoot 2019 day 2,The Netherlands,2019-02-01,99.9,96.5,98.6,97.0,96.7,93.1,581.8,,621.4,628.6
+IS19-D3,InterShoot 2019 day 3,The Netherlands,2019-02-02,96.0,97.2,93.8,97.6,93.0,99.3,576.9,,621.4,628.1

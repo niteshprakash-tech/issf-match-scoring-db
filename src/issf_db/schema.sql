@@ -56,3 +56,23 @@ CREATE TABLE IF NOT EXISTS shot (
     PRIMARY KEY (entry_id, shot_no),
     CHECK (is_inner_ten = 0 OR decimal_tenths >= 100)
 );
+
+-- Finals: up to 24 decimal shots per finalist, plus any shoot-off shots.
+CREATE TABLE IF NOT EXISTS final_shot (
+    competition_id  TEXT NOT NULL REFERENCES competition(competition_id),
+    event_code      TEXT NOT NULL REFERENCES event(event_code),
+    athlete_id      INTEGER NOT NULL REFERENCES athlete(athlete_id),
+    shot_no         INTEGER NOT NULL CHECK (shot_no BETWEEN 1 AND 24),
+    decimal_tenths  INTEGER NOT NULL CHECK (decimal_tenths BETWEEN 0 AND 109),
+    PRIMARY KEY (competition_id, event_code, athlete_id, shot_no)
+);
+
+CREATE TABLE IF NOT EXISTS final_shoot_off (
+    competition_id  TEXT NOT NULL REFERENCES competition(competition_id),
+    event_code      TEXT NOT NULL REFERENCES event(event_code),
+    after_shot      INTEGER NOT NULL CHECK (after_shot IN (12, 14, 16, 18, 20, 22, 24)),
+    athlete_id      INTEGER NOT NULL REFERENCES athlete(athlete_id),
+    seq             INTEGER NOT NULL CHECK (seq >= 1),
+    decimal_tenths  INTEGER NOT NULL CHECK (decimal_tenths BETWEEN 0 AND 109),
+    PRIMARY KEY (competition_id, event_code, after_shot, athlete_id, seq)
+);

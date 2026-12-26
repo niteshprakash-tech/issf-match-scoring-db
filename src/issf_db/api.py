@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from .finals import FinalPlace, run_final
 from .ranking import QualResult, Ranked, rank
 from .scoring import ScoreError, check_series, series_from_shots
 
@@ -104,3 +105,40 @@ def qualification_sql(conn, competition_id: str, event_code: str) -> list[tuple[
         "SELECT qual_rank, athlete FROM v_qualification_rank "
         "WHERE competition_id = ? AND event_code = ? ORDER BY qual_rank, athlete",
         (competition_id, event_code))]
+
+
+def add_final(conn, competition_id: str, event_code: str,
+              shots: dict[str, list[int]], nations: dict[str, str],
+              shoot_offs: dict[int, dict[str, list[int]]] | None = None) -> None:
+    """Store finalists' shots (tenths) and any shoot-off shots."""
+    with conn:
+        for athlete, values in shots.items():
+            aid = athlete_id(conn, athlete, nations[athlete])
+            conn.executemany("INSERT INTO final_shot VALUES (?,?,?,?,?)",
+                             [(competition_id, event_code, aid, n, v)
+                              for n, v in enumerate(values, 1)])
+        for stage, per_athlete in (shoot_offs or {}).items():
+            for athlete, values in per_athlete.items():
+                aid = athlete_id(conn, athlete, nations[athlete])
+                conn.executemany("INSERT INTO final_shoot_off VALUES (?,?,?,?,?,?)",
+                                 [(competition_id, event_code, int(stage), aid, n, v)
+                                  for n, v in enumerate(values, 1)])
+
+
+def final(conn, competition_id: str, event_code: str) -> list[FinalPlace]:
+    """Read a stored final and play out its elimination sequence."""
+    shots: dict[str, list[int]] = {}
+    for r in conn.execute(
+            "SELECT a.display_name, f.decimal_tenths FROM final_shot f "
+            "JOIN athlete a ON a.athlete_id = f.athlete_id "
+            "WHERE f.competition_id = ? AND f.event_code = ? ORDER BY a.display_name, f.shot_no",
+            (competition_id, event_code)):
+        shots.setdefault(r[0], []).append(r[1])
+    shoot_offs: dict[int, dict[str, list[int]]] = {}
+    for r in conn.execute(
+            "SELECT s.after_shot, a.display_name, s.decimal_tenths FROM final_shoot_off s "
+            "JOIN athlete a ON a.athlete_id = s.athlete_id "
+            "WHERE s.competition_id = ? AND s.event_code = ? ORDER BY s.after_shot, a.display_name, s.seq",
+            (competition_id, event_code)):
+        shoot_offs.setdefault(r[0], {}).setdefault(r[1], []).append(r[2])
+    return run_final(shots, shoot_offs)

@@ -6,7 +6,7 @@
 - [x] Qualification ranking with tie-breaks in Python (total, inner tens, last series backwards)
 - [x] Ranking SQL view that matches the Python ranking
 - [x] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
-- [ ] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
+- [x] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
 - [ ] CLI: init, load, ranking, final
 - [ ] GitHub Actions CI
 - [ ] README with quick start, sample output, layout and "Why I built it"

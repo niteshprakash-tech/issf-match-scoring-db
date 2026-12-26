@@ -1,0 +1,403 @@
+{
+ "_note": "Invented rule examples. Athlete names and nations are placeholders, not real people.",
+ "competitions": [
+  {
+   "competition_id": "RX-AP",
+   "name": "Rule Example Cup (air pistol)",
+   "venue": "Test Range",
+   "date": "2026-12-01"
+  },
+  {
+   "competition_id": "RX-AR",
+   "name": "Rule Example Cup (air rifle final)",
+   "venue": "Test Range",
+   "date": "2026-12-02"
+  }
+ ],
+ "qualification": [
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 01",
+   "nation": "AAA",
+   "series_integer": [
+    96,
+    97,
+    95,
+    96,
+    98,
+    97
+   ],
+   "inner_tens": 18
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 02",
+   "nation": "BBB",
+   "series_integer": [
+    97,
+    96,
+    96,
+    95,
+    97,
+    98
+   ],
+   "inner_tens": 21
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 03",
+   "nation": "CCC",
+   "series_integer": [
+    95,
+    97,
+    96,
+    97,
+    96,
+    98
+   ],
+   "inner_tens": 15
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 04",
+   "nation": "DDD",
+   "series_integer": [
+    97,
+    96,
+    96,
+    95,
+    97,
+    98
+   ],
+   "inner_tens": 15
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 05",
+   "nation": "EEE",
+   "series_integer": [
+    98,
+    97,
+    97,
+    96,
+    97,
+    97
+   ],
+   "inner_tens": 12
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 06",
+   "nation": "FFF",
+   "series_integer": [
+    94,
+    95,
+    96,
+    93,
+    95,
+    96
+   ],
+   "inner_tens": 9
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 07",
+   "nation": "GGG",
+   "series_integer": [
+    95,
+    95,
+    96,
+    96,
+    94,
+    95
+   ],
+   "inner_tens": 10
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 08",
+   "nation": "HHH",
+   "series_integer": [
+    96,
+    96,
+    95,
+    97,
+    96,
+    95
+   ],
+   "inner_tens": 14
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 09",
+   "nation": "JJJ",
+   "series_integer": [
+    93,
+    94,
+    95,
+    92,
+    96,
+    94
+   ],
+   "inner_tens": 7
+  },
+  {
+   "competition_id": "RX-AP",
+   "event_code": "AP60M",
+   "athlete": "Athlete 10",
+   "nation": "KKK",
+   "series_integer": [
+    96,
+    95,
+    97,
+    96,
+    95,
+    96
+   ],
+   "inner_tens": 13
+  }
+ ],
+ "final": {
+  "competition_id": "RX-AR",
+  "event_code": "AR60W",
+  "nations": {
+   "Athlete 11": "ZZZ",
+   "Athlete 12": "ZZZ",
+   "Athlete 13": "ZZZ",
+   "Athlete 14": "ZZZ",
+   "Athlete 15": "ZZZ",
+   "Athlete 16": "ZZZ",
+   "Athlete 17": "ZZZ",
+   "Athlete 18": "ZZZ"
+  },
+  "shots": {
+   "Athlete 11": [
+    9.5,
+    9.9,
+    10.2,
+    10.2,
+    10.4,
+    9.5,
+    9.7,
+    10.3,
+    10.3,
+    10.2,
+    10.0,
+    10.3,
+    10.2,
+    10.1,
+    10.3,
+    10.1,
+    9.7,
+    9.4,
+    10.3,
+    9.5,
+    9.5,
+    9.8,
+    9.5,
+    10.1
+   ],
+   "Athlete 12": [
+    9.5,
+    10.5,
+    10.2,
+    10.5,
+    10.0,
+    9.8,
+    10.1,
+    9.9,
+    10.0,
+    10.0,
+    10.1,
+    9.9,
+    10.5,
+    9.6,
+    10.0,
+    9.6,
+    10.3,
+    10.3,
+    9.9,
+    9.9,
+    10.2,
+    9.7,
+    10.5,
+    10.4
+   ],
+   "Athlete 13": [
+    10.0,
+    9.6,
+    10.1,
+    10.1,
+    10.3,
+    10.2,
+    9.7,
+    10.2,
+    10.5,
+    10.4,
+    10.3,
+    9.7,
+    10.2,
+    10.4,
+    10.5,
+    10.3,
+    10.2,
+    10.4,
+    10.0,
+    10.2,
+    10.5,
+    10.3,
+    10.4,
+    10.4
+   ],
+   "Athlete 14": [
+    9.7,
+    10.6,
+    10.0,
+    9.9,
+    9.7,
+    10.5,
+    10.7,
+    9.8,
+    10.6,
+    10.3,
+    10.4,
+    9.9,
+    10.4,
+    10.0,
+    9.8,
+    10.7,
+    10.4,
+    10.7,
+    10.4,
+    10.5,
+    10.1,
+    10.5,
+    10.3,
+    10.7
+   ],
+   "Athlete 15": [
+    10.2,
+    10.6,
+    10.8,
+    10.6,
+    10.5,
+    10.4,
+    10.4,
+    10.1,
+    10.2,
+    10.2,
+    9.8,
+    9.8,
+    10.0,
+    10.8,
+    10.7,
+    10.5,
+    10.6,
+    10.5,
+    10.3,
+    10.1,
+    10.2,
+    10.5,
+    10.5,
+    10.6
+   ],
+   "Athlete 16": [
+    10.6,
+    10.5,
+    10.7,
+    10.9,
+    9.9,
+    10.3,
+    10.4,
+    10.6,
+    10.0,
+    10.6,
+    10.7,
+    10.3,
+    10.6,
+    10.1,
+    10.5,
+    10.6,
+    10.0,
+    10.9,
+    10.3,
+    10.6,
+    10.4,
+    10.0,
+    10.2,
+    10.5
+   ],
+   "Athlete 17": [
+    10.2,
+    10.7,
+    10.0,
+    10.1,
+    10.0,
+    10.7,
+    10.9,
+    10.8,
+    10.1,
+    10.9,
+    10.3,
+    10.3,
+    10.1,
+    10.9,
+    10.0,
+    10.8,
+    10.4,
+    10.9,
+    10.9,
+    10.5,
+    10.2,
+    10.0,
+    10.5,
+    10.9
+   ],
+   "Athlete 18": [
+    10.9,
+    10.9,
+    10.8,
+    10.3,
+    10.9,
+    10.4,
+    10.8,
+    10.9,
+    10.3,
+    10.9,
+    10.9,
+    10.5,
+    10.2,
+    10.7,
+    10.9,
+    10.3,
+    10.3,
+    10.9,
+    10.5,
+    10.9,
+    10.7,
+    10.7,
+    10.3,
+    10.9
+   ]
+  },
+  "shoot_offs": {
+   "12": {
+    "Athlete 11": [
+     10.1
+    ],
+    "Athlete 12": [
+     9.7
+    ]
+   }
+  }
+ }
+}
