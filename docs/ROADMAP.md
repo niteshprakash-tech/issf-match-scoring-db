@@ -5,7 +5,7 @@
 - [x] Scoring module: decimal and integer shot values, series and qualification totals, series-sum validation
 - [x] Qualification ranking with tie-breaks in Python (total, inner tens, last series backwards)
 - [x] Ranking SQL view that matches the Python ranking
-- [ ] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
+- [x] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
 - [ ] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
 - [ ] CLI: init, load, ranking, final
 - [ ] GitHub Actions CI
