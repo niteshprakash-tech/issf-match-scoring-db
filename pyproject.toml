@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "issf-match-scoring-db"
+version = "0.1.0"
+description = "Competition results database for ISSF 10m air rifle/pistol: qualification scoring, tie-break ranking and the elimination final"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nitesh Prakash" }]
+dependencies = []
+
+[project.scripts]
+issf-db = "issf_db.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+issf_db = ["*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

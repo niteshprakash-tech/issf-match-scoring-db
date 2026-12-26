@@ -1,0 +1,12 @@
+# Roadmap
+
+- [ ] Project skeleton, licence, README, roadmap
+- [ ] SQLite schema: competitions, events, athletes, entries, series, shots, with CHECK constraints
+- [ ] Scoring module: decimal and integer shot values, series and qualification totals, series-sum validation
+- [ ] Qualification ranking with tie-breaks in Python (total, inner tens, last series backwards)
+- [ ] Ranking SQL view that matches the Python ranking
+- [ ] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
+- [ ] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
+- [ ] CLI: init, load, ranking, final
+- [ ] GitHub Actions CI
+- [ ] README with quick start, sample output, layout and "Why I built it"
