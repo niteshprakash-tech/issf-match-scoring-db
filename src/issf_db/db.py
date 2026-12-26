@@ -19,5 +19,6 @@ def connect(path: str = ":memory:") -> sqlite3.Connection:
 
 
 def init_db(conn: sqlite3.Connection) -> None:
-    """Create tables (idempotent)."""
+    """Create tables and views (idempotent)."""
     conn.executescript(_sql("schema.sql"))
+    conn.executescript(_sql("views.sql"))
