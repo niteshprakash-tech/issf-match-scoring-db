@@ -2,7 +2,7 @@
 
 - [x] Project skeleton, licence, README, roadmap
 - [x] SQLite schema: competitions, events, athletes, entries, series, shots, with CHECK constraints
-- [ ] Scoring module: decimal and integer shot values, series and qualification totals, series-sum validation
+- [x] Scoring module: decimal and integer shot values, series and qualification totals, series-sum validation
 - [ ] Qualification ranking with tie-breaks in Python (total, inner tens, last series backwards)
 - [ ] Ranking SQL view that matches the Python ranking
 - [ ] Finals elimination sequence (24-shot final, eliminations from shot 12, shoot-offs)
