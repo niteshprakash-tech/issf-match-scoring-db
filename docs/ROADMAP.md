@@ -9,4 +9,6 @@
 - [x] Fixtures: Nitesh's real 2019 results plus invented rule-example athletes, and a loader
 - [x] CLI: init, load, ranking, final
 - [x] GitHub Actions CI
-- [ ] README with quick start, sample output, layout and "Why I built it"
+- [x] README with quick start, sample output, layout and "Why I built it"
+
+Status: complete
