@@ -13,15 +13,12 @@ def loaded(conn):
     return conn
 
 
-def test_real_2019_results_load_and_add_up(loaded):
+def test_real_2019_results_and_gap_to_cut(loaded):
     rows = loaded.execute(
         "SELECT competition_id, total FROM v_qualification WHERE athlete = 'Nitesh Prakash' "
         "ORDER BY competition_id").fetchall()
     assert {r[0]: r[1] for r in rows} == {
         "IS19-D1": 5834, "IS19-D2": 5818, "IS19-D3": 5769, "MC19-D1": 5878, "MC19-D2": 5665}
-
-
-def test_gap_to_cut_view_on_real_results(loaded):
     r = loaded.execute("SELECT * FROM v_gap_to_cut WHERE competition_id = 'MC19-D1'").fetchone()
     assert r["gap_to_cut_tenths"] == 6255 - 5878          # 37.7 points
     assert r["gap_to_winner_tenths"] == 6304 - 5878       # 42.6 points

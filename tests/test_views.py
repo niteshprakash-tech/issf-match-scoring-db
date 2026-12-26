@@ -47,12 +47,9 @@ def test_entry_from_shots_stores_both_scorings(comp):
     assert comp.execute("SELECT COUNT(*) FROM shot WHERE entry_id=?", (eid,)).fetchone()[0] == 60
 
 
-def test_integer_event_refuses_decimal_only_series(comp):
+def test_invalid_entries_are_refused_and_rolled_back(comp):
     with pytest.raises(ScoreError, match="integer-scored"):
         api.add_entry(comp, "T1", "AP60M", "Athlete 05", "EEE", series_decimal=[950] * 6)
-
-
-def test_bad_entry_is_rolled_back(comp):
     with pytest.raises(ScoreError):
         api.add_entry(comp, "T1", "AR60W", "Athlete 06", "FFF",
                       series_decimal=[1000] * 6, printed_total_tenths=6001)

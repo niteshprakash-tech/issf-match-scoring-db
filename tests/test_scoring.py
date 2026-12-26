@@ -10,20 +10,13 @@ def test_to_tenths_is_exact_and_rejects_hundredths():
     assert to_tenths("10") == 100
     with pytest.raises(ScoreError):
         to_tenths("10.45")
-
-
-def test_fmt_round_trips():
     assert fmt(5878) == "587.8"
     assert fmt(-627) == "-62.7"
     assert fmt(None) == "n/a"
 
 
-@pytest.mark.parametrize("decimal,integer", [(109, 10), (100, 10), (99, 9), (0, 0)])
-def test_integer_value_is_the_ring(decimal, integer):
-    assert integer_value(decimal) == integer
-
-
-def test_shot_out_of_range():
+def test_integer_value_is_the_ring():
+    assert [integer_value(t) for t in (109, 100, 99, 0)] == [10, 10, 9, 0]
     with pytest.raises(ScoreError):
         integer_value(110)
 
@@ -42,8 +35,5 @@ def test_check_series_matches_printed_total():
     assert check_series(series, to_tenths("587.8")) == 5878
     with pytest.raises(ScoreError, match="printed total"):
         check_series(series, to_tenths("587.9"))
-
-
-def test_check_series_rejects_impossible_series():
-    with pytest.raises(ScoreError):
+    with pytest.raises(ScoreError, match="impossible"):
         check_series([1091, 0, 0, 0, 0, 0])

@@ -18,9 +18,7 @@ def test_elimination_order_and_stages():
     assert [p.after_shot for p in places] == [24, 24, 22, 20, 18, 16, 14, 12]
     eighth = places[-1]
     assert eighth.place == 8 and eighth.score_tenths == 12 * 101
-
-
-def test_eliminated_athlete_needs_only_shots_up_to_elimination():
+    # an eliminated athlete needs only the shots up to elimination
     field = _field()
     field["Athlete 01"] = field["Athlete 01"][:12]
     assert run_final(field)[-1].athlete == "Athlete 01"
@@ -31,6 +29,8 @@ def test_tie_without_shoot_off_is_reported():
     field["Athlete 02"] = [101] * 24          # level with Athlete 01 after shot 12
     with pytest.raises(FinalTieError, match="after shot 12"):
         run_final(field)
+    with pytest.raises(ScoreError, match="8 finalists"):
+        run_final({"Athlete 01": [100] * 24})
 
 
 def test_shoot_off_decides_elimination():
@@ -48,8 +48,3 @@ def test_gold_decided_after_shot_24():
     field["Athlete 07"] = [107] * 22 + [109, 109]
     places = run_final(field)
     assert places[0].athlete == "Athlete 07" and places[1].athlete == "Athlete 08"
-
-
-def test_final_needs_eight_finalists():
-    with pytest.raises(ScoreError):
-        run_final({"Athlete 01": [100] * 24})

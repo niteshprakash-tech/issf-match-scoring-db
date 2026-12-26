@@ -9,6 +9,10 @@ def test_integer_tie_broken_by_inner_tens():
     r = rank([a, b], "INTEGER")
     assert [x.result.athlete for x in r] == ["Athlete 02", "Athlete 01"]
     assert r[1].decided_by == "inner tens" and r[1].rank == 2
+    # inner tens not published counts as zero
+    c = QualResult("Athlete 12", (95,) * 6, None)
+    d = QualResult("Athlete 13", (95,) * 6, 1)
+    assert rank([c, d], "INTEGER")[0].result.athlete == "Athlete 13"
 
 
 def test_integer_then_last_series_backwards():
@@ -36,9 +40,3 @@ def test_complete_tie_shares_rank_and_next_rank_skips():
     r = rank(rows, "INTEGER")
     assert [x.rank for x in r] == [1, 1, 3]
     assert r[1].decided_by == "tie"
-
-
-def test_missing_inner_tens_counts_as_zero():
-    a = QualResult("Athlete 10", (95,) * 6, None)
-    b = QualResult("Athlete 11", (95,) * 6, 1)
-    assert rank([a, b], "INTEGER")[0].result.athlete == "Athlete 11"

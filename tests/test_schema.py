@@ -18,24 +18,18 @@ def test_schema_is_idempotent(conn):
     assert {"competition", "event", "athlete", "entry", "series", "shot"} <= tables
 
 
-@pytest.mark.parametrize("tenths", [-1, 1091])
-def test_series_decimal_out_of_range_rejected(conn, tenths):
+def test_check_constraints_reject_impossible_scores(conn):
     _base(conn)
-    with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO series VALUES (1,1,?,NULL)", (tenths,))
-
-
-def test_shot_above_ten_point_nine_rejected(conn):
-    _base(conn)
-    conn.execute("INSERT INTO shot VALUES (1,1,109,1)")
-    with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO shot VALUES (1,2,110,0)")
-
-
-def test_inner_ten_flag_requires_a_ten(conn):
-    _base(conn)
-    with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO shot VALUES (1,1,99,1)")
+    conn.execute("INSERT INTO shot VALUES (1,1,109,1)")      # 10.9 inner ten is fine
+    bad = [
+        ("INSERT INTO series VALUES (1,1,-1,NULL)", ()),      # negative series
+        ("INSERT INTO series VALUES (1,2,1091,NULL)", ()),    # >109.0 for 10 shots
+        ("INSERT INTO shot VALUES (1,2,110,0)", ()),          # shot above 10.9
+        ("INSERT INTO shot VALUES (1,3,99,1)", ()),           # inner ten on a 9.9
+    ]
+    for sql, args in bad:
+        with pytest.raises(sqlite3.IntegrityError):
+            conn.execute(sql, args)
 
 
 def test_entry_needs_existing_athlete(conn):
